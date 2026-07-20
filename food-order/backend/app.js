@@ -1,4 +1,5 @@
 const fs = require("fs/promises");
+const path = require("path");
 
 const bodyParser = require("body-parser");
 const express = require("express");
@@ -6,7 +7,7 @@ const express = require("express");
 const app = express();
 
 app.use(bodyParser.json());
-app.use(express.static("backend/public"));
+app.use(express.static(path.join(__dirname, "public")));
 
 app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
@@ -16,7 +17,10 @@ app.use((req, res, next) => {
 });
 
 app.get("/meals", async (req, res) => {
-    const meals = await fs.readFile("backend/data/available-meals.json", "utf8");
+    const meals = await fs.readFile(
+        path.join(__dirname, "data", "available-meals.json"),
+        "utf8"
+    );
     res.json(JSON.parse(meals));
 });
 
@@ -53,10 +57,11 @@ app.post("/orders", async (req, res) => {
         ...orderData,
         id: (Math.random() * 1000).toString(),
     };
-    const orders = await fs.readFile("backend/data/orders.json", "utf8");
+    const ordersPath = path.join(__dirname, "data", "orders.json");
+    const orders = await fs.readFile(ordersPath, "utf8");
     const allOrders = JSON.parse(orders);
     allOrders.push(newOrder);
-    await fs.writeFile("backend/data/orders.json", JSON.stringify(allOrders));
+    await fs.writeFile(ordersPath, JSON.stringify(allOrders));
     res.status(201).json({ message: "Order created!" });
 });
 
