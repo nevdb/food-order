@@ -2,8 +2,8 @@ import { createContext, useReducer } from "react";
 
 const CartContext = createContext({
   items: [],
-  addItem: (item) => {},
-  removeItem: (id) => {},
+  addItem: () => {},
+  removeItem: () => {},
   clearCart: () => {},
 });
 
@@ -35,6 +35,10 @@ function cartReducer(state, action) {
     const existingCartItemIndex = state.items.findIndex(
       (item) => item.id === action.id,
     );
+
+    if (existingCartItemIndex === -1) {
+      return state;
+    }
 
     const existingCartItem = state.items[existingCartItemIndex];
     const updatedItems = [...state.items];

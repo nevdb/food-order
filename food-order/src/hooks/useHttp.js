@@ -26,6 +26,7 @@ export default function useHttp(url, config, initialData) {
 
         async function sendRequest(data) {
             setIsLoading(true);
+            setError(undefined);
             try {
                 const resData = await sendHttpRequest(url, { ...config, body: data });
                 setData(resData);
@@ -38,7 +39,7 @@ export default function useHttp(url, config, initialData) {
     )
 
     useEffect(() => {
-        if (config && (config.method === 'GET' || !config.method) || !config) {
+        if (!config || !config.method || config.method === 'GET') {
             queueMicrotask(sendRequest);
 
         }
