@@ -1,6 +1,11 @@
 import { useEffect } from "react";
 import Header from "./components/Header";
 import Meals from "./components/Meals";
+import Cart from "./components/Cart.jsx";
+
+import { CartContextProvider } from "./store/CartContext.jsx";
+import { UserProgressContextProvider } from "./store/UserProgressContext.jsx";
+import Checkout from "./components/Checkout.jsx";
 
 function App() {
   useEffect(() => {
@@ -10,10 +15,14 @@ function App() {
   }, []);
 
   return (
-    <>
-      <Header />
-      <Meals />
-    </>
+    <UserProgressContextProvider>
+      <CartContextProvider>
+        <Header />
+        <Meals />
+        <Cart />
+        <Checkout />
+      </CartContextProvider>
+    </UserProgressContextProvider>
   );
 }
 
