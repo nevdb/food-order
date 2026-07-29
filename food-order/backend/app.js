@@ -5,9 +5,11 @@ const bodyParser = require("body-parser");
 const express = require("express");
 
 const app = express();
+const publicPath = path.join(__dirname, "public");
+const mealsPath = path.join(__dirname, "data", "available-meals.json");
 
 app.use(bodyParser.json());
-app.use(express.static("backend/public"));
+app.use(express.static(publicPath));
 
 app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
@@ -17,14 +19,14 @@ app.use((req, res, next) => {
 });
 
 app.get("/meals", async (req, res) => {
-    const meals = await fs.readFile("backend/data/available-meals.json", "utf8");
+    const meals = await fs.readFile(mealsPath, "utf8");
     res.json(JSON.parse(meals));
 });
 
 app.post("/orders", async (req, res) => {
     const orderData = req.body.order;
 
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     if (
         orderData === null ||
